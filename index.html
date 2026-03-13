@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>移动要塞 - 塔防合成游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏画布 -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD界面 -->
+        <div id="hud">
+            <div id="top-bar">
+                <div class="stat">
+                    <span class="label">时间:</span>
+                    <span id="timer">300</span>s
+                </div>
+                <div class="stat">
+                    <span class="label">击杀:</span>
+                    <span id="kill-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">💰 金币:</span>
+                    <span id="gold-count">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">⭐ 经验:</span>
+                    <span id="exp-count">0</span>
+                </div>
+                <button id="pause-btn" class="action-btn">⏸️ 暂停</button>
+            </div>
+            
+            <!-- 城市状态 -->
+            <div id="city-status">
+                <div class="building-stat wall">
+                    <div class="icon">🛡️</div>
+                    <div class="info">
+                        <div class="name">城墙</div>
+                        <div class="hp-bar">
+                            <div class="hp-fill" id="wall-hp"></div>
+                        </div>
+                        <div class="level">Lv.<span id="wall-level">1</span></div>
+                    </div>
+                </div>
+                <div class="building-stat archer">
+                    <div class="icon">🏹</div>
+                    <div class="info">
+                        <div class="name">弓箭塔</div>
+                        <div class="level">Lv.<span id="archer-level">1</span></div>
+                        <div class="damage">⚔️ <span id="archer-damage">10</span></div>
+                    </div>
+                </div>
+                <div class="building-stat magic">
+                    <div class="icon">🔮</div>
+                    <div class="info">
+                        <div class="name">魔法塔</div>
+                        <div class="level">Lv.<span id="magic-level">1</span></div>
+                        <div class="damage">✨ <span id="magic-damage">15</span></div>
+                    </div>
+                </div>
+                <div class="building-stat knight">
+                    <div class="icon">⚔️</div>
+                    <div class="info">
+                        <div class="name">骑士团</div>
+                        <div class="level">Lv.<span id="knight-level">1</span></div>
+                        <div class="damage">💪 <span id="knight-damage">20</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 元素格子区域 -->
+        <div id="element-grid"></div>
+        
+        <!-- 技能选择弹窗 -->
+        <div id="skill-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>🌟 选择强化技能</h2>
+                <div id="skill-options"></div>
+            </div>
+        </div>
+        
+        <!-- 游戏结束弹窗 -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="game-result"></h2>
+                <p id="game-stats"></p>
+                <button id="restart-btn">重新开始</button>
+            </div>
+        </div>
+        
+        <!-- 暂停弹窗 -->
+        <div id="pause-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>⏸️ 游戏暂停</h2>
+                <button id="resume-btn" class="action-btn">▶️ 继续</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/element.js"></script>
+    <script src="js/building.js"></script>
+    <script src="js/city.js"></script>
+    <script src="js/monster.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/elementGrid.js"></script>
+    <script src="js/skillSystem.js"></script>
+    <script src="js/levelConfig.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
